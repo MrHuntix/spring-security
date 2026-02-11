@@ -1,0 +1,5 @@
+railway: https://railway.com/dashboard
+render: https://dashboard.render.com/
+
+mysql://root:nxamFvcRKMmlLNHdlUIDvwxjCxLvbcXk@autorack.proxy.rlwy.net:32611/railway
+mysql://root:nxamFvcRKMmlLNHdlUIDvwxjCxLvbcXk@autorack.proxy.rlwy.net:32611/railway

@@ -1,0 +1,60 @@
+@startuml
+title Spring Security Filter Chain - Request Flow
+
+actor Client
+participant FilterChainProxy
+participant SecurityContextPersistenceFilter
+participant CsrfFilter
+participant UsernamePasswordAuthenticationFilter
+participant BasicAuthenticationFilter
+participant AnonymousAuthenticationFilter
+participant ExceptionTranslationFilter
+participant FilterSecurityInterceptor
+participant Controller
+
+Client -> FilterChainProxy : HTTP Request
+activate FilterChainProxy
+
+FilterChainProxy -> SecurityContextPersistenceFilter : doFilter()
+activate SecurityContextPersistenceFilter
+SecurityContextPersistenceFilter -> SecurityContextPersistenceFilter : Load SecurityContext
+SecurityContextPersistenceFilter -> FilterChainProxy : continue
+deactivate SecurityContextPersistenceFilter
+
+FilterChainProxy -> CsrfFilter : doFilter()
+activate CsrfFilter
+CsrfFilter -> CsrfFilter : Validate CSRF token (if needed)
+CsrfFilter -> FilterChainProxy : continue
+deactivate CsrfFilter
+
+FilterChainProxy -> UsernamePasswordAuthenticationFilter : doFilter()
+activate UsernamePasswordAuthenticationFilter
+UsernamePasswordAuthenticationFilter -> UsernamePasswordAuthenticationFilter : Check login URL and form params
+UsernamePasswordAuthenticationFilter -> FilterChainProxy : continue
+deactivate UsernamePasswordAuthenticationFilter
+
+FilterChainProxy -> BasicAuthenticationFilter : doFilter()
+activate BasicAuthenticationFilter
+BasicAuthenticationFilter -> BasicAuthenticationFilter : Check for Authorization header
+BasicAuthenticationFilter -> FilterChainProxy : continue
+deactivate BasicAuthenticationFilter
+
+FilterChainProxy -> AnonymousAuthenticationFilter : doFilter()
+activate AnonymousAuthenticationFilter
+AnonymousAuthenticationFilter -> AnonymousAuthenticationFilter : Add anonymous user (if no auth)
+AnonymousAuthenticationFilter -> FilterChainProxy : continue
+deactivate AnonymousAuthenticationFilter
+
+FilterChainProxy -> ExceptionTranslationFilter : doFilter()
+activate ExceptionTranslationFilter
+ExceptionTranslationFilter -> FilterSecurityInterceptor : doFilter()
+activate FilterSecurityInterceptor
+FilterSecurityInterceptor -> FilterSecurityInterceptor : Check access control
+FilterSecurityInterceptor -> Controller : invoke()
+deactivate FilterSecurityInterceptor
+
+Controller -> FilterChainProxy : response
+deactivate ExceptionTranslationFilter
+deactivate FilterChainProxy
+
+@enduml

@@ -1,0 +1,29 @@
+clinic
+id, name, address, active, time_created, last_updated
+
+user
+id, email, password, active, time_created, last_updated
+
+staff_clinic_rel
+id, staff_id, clinic_id, user_type, roles, time_created, last_updated
+
+doctor_license
+id, doctor_id, licence_metadata, time_created, last_updated
+
+clinic_license
+id, clinic_id, licence_metadata, time_created, last_updated
+
+patient_clinic_rel
+id, patient_id, clinic_id, details, time_created, last_updated
+
+appointments
+id, patient_id, clinic_id, doctor_id, notes, appointment_time, time_created, last_updated
+
+bill
+id, appointments_id, bill_details, time_created, last_updated
+
+prescription
+id, appointments_id, prescription_details, time_created, last_updated
+
+tooth_marking
+id, appointment_id, history[], time_created, last_updated

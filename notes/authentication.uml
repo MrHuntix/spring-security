@@ -1,0 +1,18 @@
+@startuml
+actor Client
+participant Filter
+participant AuthenticationManager
+participant ProviderManager
+participant DaoAuthenticationProvider
+participant SecurityContextHolder
+
+Client -> Filter : Sends login request
+Filter -> AuthenticationManager : authenticate(authRequest)
+AuthenticationManager -> ProviderManager : authenticate(authRequest)
+ProviderManager -> DaoAuthenticationProvider : supports()? ✅
+ProviderManager -> DaoAuthenticationProvider : authenticate()
+DaoAuthenticationProvider -> ProviderManager : returns authenticated token
+ProviderManager -> AuthenticationManager : returns token
+AuthenticationManager -> Filter : returns token
+Filter -> SecurityContextHolder : setAuthentication(token)
+@enduml
