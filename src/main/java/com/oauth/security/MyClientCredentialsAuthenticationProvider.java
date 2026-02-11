@@ -7,6 +7,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AccessTokenAuthenticationToken;
 import org.springframework.security.oauth2.server.authorization.authentication.OAuth2ClientAuthenticationToken;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 
 import java.time.Instant;
 
@@ -30,6 +31,7 @@ public class MyClientCredentialsAuthenticationProvider
             throw new BadCredentialsException("Invalid client");
         }
 
+//        OAuth2TokenGenerator
         return new OAuth2AccessTokenAuthenticationToken(
                 clientAuth.getRegisteredClient(),
                 clientAuth,

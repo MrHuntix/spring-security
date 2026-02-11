@@ -3,3 +3,12 @@ render: https://dashboard.render.com/
 
 mysql://root:nxamFvcRKMmlLNHdlUIDvwxjCxLvbcXk@autorack.proxy.rlwy.net:32611/railway
 mysql://root:nxamFvcRKMmlLNHdlUIDvwxjCxLvbcXk@autorack.proxy.rlwy.net:32611/railway
+
+
+so in the custome AuthenticationProvider  i will
+1. read client id and secret
+2. lookup client id by calling other service
+3. validate the client secret
+4. as an optimization see if a token existes for this client id secret request -> return token if present
+4. if token absent
+    1. do scope evaluation this is out custom engine
